@@ -1,12 +1,16 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import {
+  LeafletFileUploader,
+  LeafletSyncManager,
+  LeafletGeoJsonExtractor
+} from '../leafletOverlay.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 describe('Leaflet Overlay LaWA Unit Tests', () => {
-  let target;
-  let LeafletFileUploader;
-  let LeafletSyncManager;
-  let LeafletGeoJsonExtractor;
-
   beforeAll(() => {
     // DOMのモック設定
     document.body.innerHTML = `
@@ -20,17 +24,6 @@ describe('Leaflet Overlay LaWA Unit Tests', () => {
     window.svgImage = {
       getElementById: (id) => null
     };
-
-    // leafletOverlay.js の読み込みと実行
-    const scriptPath = path.resolve(__dirname, '../leafletOverlay.js');
-    const scriptContent = fs.readFileSync(scriptPath, 'utf8');
-    eval(scriptContent);
-
-    // テスト対象オブジェクトの取得
-    target = window.__LeafletOverlayLaWA_Test__;
-    LeafletFileUploader = target.LeafletFileUploader;
-    LeafletSyncManager = target.LeafletSyncManager;
-    LeafletGeoJsonExtractor = target.LeafletGeoJsonExtractor;
   });
 
   describe('1. LeafletFileUploader', () => {
