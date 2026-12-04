@@ -4,6 +4,7 @@
 # AI関連のファイルをまとめて管理するための.gitignoreエントリ
 GEMINI.md
 .gemini/
+.codex/
 .kiro/
 .agent/
 AGENTS.md
